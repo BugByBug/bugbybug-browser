@@ -5,6 +5,9 @@ export class Transport {
   private apiKey: string;
 
   constructor(config: BugByBugConfig) {
+    if (!config || !config.apiKey) {
+      throw new Error('BugByBug Transport requires config.apiKey');
+    }
     this.apiKey = config.apiKey;
     const baseUrl = (config.apiUrl || 'https://nexus.bugbybug.com').replace(/\/$/, '');
     this.apiUrl = `${baseUrl}/api/v1/Error/Ingest`;
