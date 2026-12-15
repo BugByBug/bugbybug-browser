@@ -1,6 +1,18 @@
 import { DeviceInfo, PerformanceMetrics } from './types';
 
 export function getDeviceInfo(): DeviceInfo {
+  if (typeof navigator === 'undefined' || typeof window === 'undefined') {
+    return {
+      browser: 'Unknown',
+      browserVersion: '',
+      os: 'Unknown',
+      osVersion: '',
+      device: 'Unknown',
+      userAgent: '',
+      viewport: '',
+      screenResolution: ''
+    };
+  }
   const ua = navigator.userAgent;
   
   let browser = 'Unknown';
