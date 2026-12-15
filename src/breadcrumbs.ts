@@ -20,11 +20,22 @@ export function clearBreadcrumbs() {
 
 export function initInstrumentation() {
   const originalConsoleLog = console.log;
+  const safeString = (v: unknown) => {
+    try {
+      return String(v);
+    } catch {
+      try {
+        return JSON.stringify(v);
+      } catch {
+        return '[Object]';
+      }
+    }
+  };
   console.log = function (...args) {
     addBreadcrumb({
       type: 'console',
       category: 'log',
-      message: args.map(String).join(' '),
+      message: args.map(safeString).join(' '),
       level: 'info',
       timestamp: new Date().toISOString(),
     });
@@ -36,7 +47,7 @@ export function initInstrumentation() {
     addBreadcrumb({
       type: 'console',
       category: 'error',
-      message: args.map(String).join(' '),
+      message: args.map(safeString).join(' '),
       level: 'error',
       timestamp: new Date().toISOString(),
     });
