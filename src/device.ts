@@ -50,10 +50,12 @@ export function getPerformanceMetrics(): PerformanceMetrics {
   }
 
   // @ts-ignore 
-  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  if (connection) {
-    metrics.connectionType = connection.effectiveType;
-    metrics.connectionSpeed = connection.downlink;
+  if (typeof navigator !== 'undefined') {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (connection) {
+      metrics.connectionType = connection.effectiveType;
+      metrics.connectionSpeed = connection.downlink;
+    }
   }
 
   return metrics;
