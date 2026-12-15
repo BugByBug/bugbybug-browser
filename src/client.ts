@@ -45,6 +45,9 @@ export class Client {
   }
 
   private buildPayload(error: Error, customData?: Record<string, any>): IngestErrorRequest {
+    if (!error) {
+      error = new Error(String(error));
+    }
     return {
       errorType: error.name || 'UnknownError',
       message: error.message || 'No error message',
