@@ -6,7 +6,8 @@ export class Transport {
 
   constructor(config: BugByBugConfig) {
     this.apiKey = config.apiKey;
-    const baseUrl = (config.apiUrl || 'https://nexus.bugbybug.com').replace(/\/$/, '');
+    const raw = config.apiUrl ?? 'https://nexus.bugbybug.com';
+    const baseUrl = String(raw).replace(/\/$/, '');
     this.apiUrl = `${baseUrl}/api/v1/Error/Ingest`;
   }
 
