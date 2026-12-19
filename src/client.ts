@@ -77,6 +77,12 @@ export class Client {
     };
 
     window.onunhandledrejection = (event) => {
+      if (!event || event.reason === undefined) {
+        const error = new Error('UnhandledRejection with no reason');
+        error.name = 'UnhandledRejection';
+        this.captureException(error);
+        return;
+      }
       const error = event.reason instanceof Error ? event.reason : new Error(String(event.reason));
       error.name = 'UnhandledRejection';
       this.captureException(error);
