@@ -36,7 +36,7 @@ export function initInstrumentation() {
     addBreadcrumb({
       type: 'console',
       category: 'error',
-      message: args.map(String).join(' '),
+      message: args.map(a => { try { return String(a); } catch { return '[Unserializable]'; } }).join(' '),
       level: 'error',
       timestamp: new Date().toISOString(),
     });
