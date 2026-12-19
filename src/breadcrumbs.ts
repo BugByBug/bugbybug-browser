@@ -45,8 +45,10 @@ export function initInstrumentation() {
 
   if (typeof window !== 'undefined' && window.document) {
     window.document.addEventListener('click', (event) => {
-      let target = event.target as HTMLElement;
-      
+      const target = event.target;
+      if (!(target instanceof Element)) {
+        return;
+      }
       let selector = target.tagName.toLowerCase();
       if (target.id) selector += `#${target.id}`;
       else if (target.className && typeof target.className === 'string') selector += `.${target.className.split(' ').join('.')}`;
