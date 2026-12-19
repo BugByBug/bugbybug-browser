@@ -19,6 +19,10 @@ export function getDeviceInfo(): DeviceInfo {
   else if (ua.indexOf('Safari') !== -1 && ua.indexOf('Chrome') === -1) browser = 'Safari';
   else if (ua.indexOf('Edge') !== -1) browser = 'Edge';
 
+  const hasWindow = typeof window !== 'undefined';
+  const viewport = hasWindow ? `${window.innerWidth}x${window.innerHeight}` : '0x0';
+  const screenResolution = hasWindow && window.screen ? `${window.screen.width}x${window.screen.height}` : '0x0';
+
   return {
     browser,
     browserVersion, 
@@ -26,8 +30,8 @@ export function getDeviceInfo(): DeviceInfo {
     osVersion,
     device: /Mobile|iP(hone|od|ad)|Android|BlackBerry|IEMobile/.test(ua) ? 'Mobile' : 'Desktop',
     userAgent: ua,
-    viewport: `${window.innerWidth}x${window.innerHeight}`,
-    screenResolution: `${window.screen.width}x${window.screen.height}`
+    viewport,
+    screenResolution
   };
 }
 
